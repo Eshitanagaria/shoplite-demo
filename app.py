@@ -8,3 +8,5 @@ print("Search 'Mouse':", search(db, "Mouse"))
 cart = Cart()
 cart.add_item("Mouse", 599.0, 2)
 print("Total:", cart.total())
+
+//hello
