@@ -1,0 +1,132 @@
+[
+  {
+    "title": "Cart total ignores quantity",
+    "body": "Steps:\n1. `cart.add_item('Mouse', 599.0, 2)`\n2. `cart.total()`\n\nExpected 1198.0, got 599.0.",
+    "labels": [
+      "bug"
+    ],
+    "comments": []
+  },
+  {
+    "title": "New cart already has items from another cart",
+    "body": "I create `a = Cart()`, add an item, then create `b = Cart()`. `b.items` is not empty.",
+    "labels": [
+      "bug"
+    ],
+    "comments": [
+      "Reproduced on my side too. Happens every time in the same process."
+    ]
+  },
+  {
+    "title": "App crashes when removing an item that isn't in the cart",
+    "body": "`Cart([]).remove_item('Laptop')` raises `KeyError: 'Laptop'`. It should show a proper message or do nothing.",
+    "labels": [
+      "bug"
+    ],
+    "comments": []
+  },
+  {
+    "title": "Discount above 100 gives a negative total",
+    "body": "`cart.total(discount_percent=150)` returns a negative number. Discount should be limited to 0-100.",
+    "labels": [
+      "bug"
+    ],
+    "comments": []
+  },
+  {
+    "title": "Can add negative quantity",
+    "body": "`add_item('Mouse', 599.0, -3)` is accepted without any error.",
+    "labels": [
+      "bug"
+    ],
+    "comments": []
+  },
+  {
+    "title": "First page of products skips items",
+    "body": "`list_page(db, page=1)` returns Monitor and USB Cable. Keyboard and Mouse never show up.",
+    "labels": [
+      "bug"
+    ],
+    "comments": []
+  },
+  {
+    "title": "Search is case sensitive",
+    "body": "Searching `mouse` returns nothing but `Mouse` works.",
+    "labels": [
+      "enhancement"
+    ],
+    "comments": []
+  },
+  {
+    "title": "SQL injection in product search",
+    "body": "`search()` builds SQL with an f-string. Input like `x') > 0 OR 1=1 --` returns every product.",
+    "labels": [
+      "security"
+    ],
+    "comments": []
+  },
+  {
+    "title": "Total shows 0.30000000000000004",
+    "body": "Items priced 0.1 and 0.2 give a total of 0.30000000000000004. Money should be rounded or use Decimal.",
+    "labels": [
+      "bug"
+    ],
+    "comments": []
+  },
+  {
+    "title": "Crash on first run when no saved cart exists",
+    "body": "`Cart.load('cart.json')` throws `FileNotFoundError`. Expected an empty cart.",
+    "labels": [
+      "bug"
+    ],
+    "comments": []
+  },
+  {
+    "title": "README run command doesn't work",
+    "body": "README says `python main.py` but there is no main.py.",
+    "labels": [
+      "documentation"
+    ],
+    "comments": []
+  },
+  {
+    "title": "Wrong total when buying more than one",
+    "body": "I bought 3 keyboards and was charged for only one.",
+    "labels": [
+      "bug"
+    ],
+    "comments": []
+  },
+  {
+    "title": "it doesnt work",
+    "body": "broken pls fix",
+    "labels": [
+      "question"
+    ],
+    "comments": []
+  },
+  {
+    "title": "Feature request: export cart to CSV",
+    "body": "It would be useful to export the cart as a CSV file for record keeping.",
+    "labels": [
+      "enhancement"
+    ],
+    "comments": []
+  },
+  {
+    "title": "How do I run the tests?",
+    "body": "I'm new to Python. What command runs the tests?",
+    "labels": [
+      "question"
+    ],
+    "comments": []
+  },
+  {
+    "title": "Empty cart total is 0 even with a discount",
+    "body": "I applied a 10% discount to an empty cart and the total is still 0. Is this a bug?",
+    "labels": [
+      "question"
+    ],
+    "comments": []
+  }
+]
